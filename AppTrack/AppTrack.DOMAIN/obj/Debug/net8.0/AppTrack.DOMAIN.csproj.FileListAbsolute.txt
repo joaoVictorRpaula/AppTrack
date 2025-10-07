@@ -1,0 +1,16 @@
+C:\Projects\AppTrack\AppTrack\AppTrack.DOMAIN\bin\Debug\net8.0\AppTrack.DOMAIN.deps.json
+C:\Projects\AppTrack\AppTrack\AppTrack.DOMAIN\bin\Debug\net8.0\AppTrack.DOMAIN.dll
+C:\Projects\AppTrack\AppTrack\AppTrack.DOMAIN\bin\Debug\net8.0\AppTrack.DOMAIN.pdb
+C:\Projects\AppTrack\AppTrack\AppTrack.DOMAIN\obj\Debug\net8.0\AppTrack.DOMAIN.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\AppTrack\AppTrack\AppTrack.DOMAIN\obj\Debug\net8.0\AppTrack.DOMAIN.AssemblyInfoInputs.cache
+C:\Projects\AppTrack\AppTrack\AppTrack.DOMAIN\obj\Debug\net8.0\AppTrack.DOMAIN.AssemblyInfo.cs
+C:\Projects\AppTrack\AppTrack\AppTrack.DOMAIN\obj\Debug\net8.0\AppTrack.DOMAIN.csproj.CoreCompileInputs.cache
+C:\Projects\AppTrack\AppTrack\AppTrack.DOMAIN\obj\Debug\net8.0\AppTrack.DOMAIN.sourcelink.json
+C:\Projects\AppTrack\AppTrack\AppTrack.DOMAIN\obj\Debug\net8.0\AppTrack.DOMAIN.dll
+C:\Projects\AppTrack\AppTrack\AppTrack.DOMAIN\obj\Debug\net8.0\refint\AppTrack.DOMAIN.dll
+C:\Projects\AppTrack\AppTrack\AppTrack.DOMAIN\obj\Debug\net8.0\AppTrack.DOMAIN.pdb
+C:\Projects\AppTrack\AppTrack\AppTrack.DOMAIN\obj\Debug\net8.0\ref\AppTrack.DOMAIN.dll
+C:\Projects\AppTrack\AppTrack\AppTrack.DOMAIN\bin\Debug\net8.0\AppTrack.INFRA.dll
+C:\Projects\AppTrack\AppTrack\AppTrack.DOMAIN\bin\Debug\net8.0\AppTrack.INFRA.pdb
+C:\Projects\AppTrack\AppTrack\AppTrack.DOMAIN\obj\Debug\net8.0\AppTrack.DOMAIN.csproj.AssemblyReference.cache
+C:\Projects\AppTrack\AppTrack\AppTrack.DOMAIN\obj\Debug\net8.0\AppTrack.13D49B49.Up2Date

@@ -1,0 +1,7 @@
+C:\Projects\AppTrack\AppTrack\AppTrack.API\obj\Debug\net8.0\AppTrack.API.csproj.AssemblyReference.cache
+C:\Projects\AppTrack\AppTrack\AppTrack.API\obj\Debug\net8.0\AppTrack.API.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\AppTrack\AppTrack\AppTrack.API\obj\Debug\net8.0\AppTrack.API.AssemblyInfoInputs.cache
+C:\Projects\AppTrack\AppTrack\AppTrack.API\obj\Debug\net8.0\AppTrack.API.AssemblyInfo.cs
+C:\Projects\AppTrack\AppTrack\AppTrack.API\obj\Debug\net8.0\AppTrack.API.csproj.CoreCompileInputs.cache
+C:\Projects\AppTrack\AppTrack\AppTrack.API\obj\Debug\net8.0\AppTrack.API.MvcApplicationPartsAssemblyInfo.cache
+C:\Projects\AppTrack\AppTrack\AppTrack.API\obj\Debug\net8.0\AppTrack.API.sourcelink.json
