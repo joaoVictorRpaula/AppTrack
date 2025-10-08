@@ -19,7 +19,7 @@ namespace AppTrack.INFRA.Base.Core
             this.objRepository = objRepository;
         }
 
-        public IQueryable<TEntity> GetAll()
+        public virtual IQueryable<TEntity> GetAll()
         {
             return objRepository.GetAll();
         }

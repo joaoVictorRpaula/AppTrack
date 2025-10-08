@@ -15,5 +15,34 @@ namespace AppTrack.CORE.Services
         {
             this.appRepository = appRepository;
         }
+
+        ////public override IQueryable<App> GetAll()
+        ////{
+        ////    var appsMock = new List<App>
+        ////    {
+        ////        new App
+        ////        {
+        ////            Id = 1,
+        ////            Name = "Sistema de Produção",
+        ////            Code = "SP001",
+        ////            CostCenter = "ABC112",
+        ////            Status = true,
+        ////            Database = "SQL Server",
+        ////            InstallationLocation = "Servidor Local 1"
+        ////        },
+        ////        new App
+        ////        {
+        ////            Id = 2,
+        ////            Name = "Controle de Qualidade",
+        ////            Code = "CQ002",
+        ////            CostCenter = "ABC306",
+        ////            Status = true,
+        ////            Database = "MySQL",
+        ////            InstallationLocation = "Servidor Local 2"
+        ////        }
+        ////    };
+
+        ////    return appsMock.AsQueryable();
+        ////}
     }
 }

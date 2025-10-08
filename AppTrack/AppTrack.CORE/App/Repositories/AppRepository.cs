@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace AppTrack.CORE.Repositories
 {
-    public class AppRepository(AppDbContext context) : BaseRepository<App, AppDbContext>(context), IAppRepository
+    public class AppRepository(AppTrackDbContext context) : BaseRepository<App, AppTrackDbContext>(context), IAppRepository
     {
     }
 }
