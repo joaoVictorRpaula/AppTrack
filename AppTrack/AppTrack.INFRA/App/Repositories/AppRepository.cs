@@ -28,22 +28,24 @@ namespace AppTrack.INFRA.Repositories
 
             this.dbContext.Entry(app).State = EntityState.Deleted;
 
-            await this.dbContext.SaveChangesAsync();
             return app;
         }
 
         public async Task<App> Update(App app)
         {
             this.dbContext.Update(app);
-            await this.dbContext.SaveChangesAsync();
             return app;
         }
 
         public async Task<App> Insert(App app)
         {
-            this.dbContext.Add(app);
-            await this.dbContext.SaveChangesAsync();
+            await this.dbContext.AddAsync(app);
             return app;
+        }
+
+        public async Task SaveChangesAsync()
+        {
+            await this.dbContext.SaveChangesAsync();
         }
     }
 }

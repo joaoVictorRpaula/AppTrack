@@ -32,6 +32,7 @@ namespace AppTrack.INFRA.Mapping
                   .HasMaxLength(200);
 
             builder.Property(x => x.Status)
+                  .HasMaxLength(1)
                   .IsRequired();
 
             builder.Property(x => x.CreatedAt)

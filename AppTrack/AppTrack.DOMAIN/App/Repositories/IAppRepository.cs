@@ -12,5 +12,6 @@ namespace AppTrack.DOMAIN
         Task<App> Delete(int id);
         Task<App> Update(App app);
         Task<App> Insert(App app);
+        Task SaveChangesAsync();
     }
 }
