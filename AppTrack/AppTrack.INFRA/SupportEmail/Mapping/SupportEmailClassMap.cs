@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AppTrack.CORE.Mapping
+namespace AppTrack.INFRA.Mapping
 {
     public class SupportEmailClassMap : IEntityTypeConfiguration<SupportEmail>
     {

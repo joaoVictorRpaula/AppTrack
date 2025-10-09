@@ -19,7 +19,7 @@ namespace AppTrack.DOMAIN
         public DateTime? ModifiedAt { get; set; }
         public DateTime? DeletedAt { get; set; }
         public virtual IList<SupportEmail>? SupportEmail { get; set; }
-        public CostCenter CostCenter { get; set; }
-        public Database Database { get; set; }
+        public CostCenter? CostCenter { get; set; }
+        public Database? Database { get; set; }
     }
 }

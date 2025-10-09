@@ -1,4 +1,5 @@
 using AppTrack.CORE.Services;
+using AppTrack.CORE.Services;
 using AppTrack.DOMAIN;
 using AppTrack.INFRA.DataAccess;
 using AppTrack.INFRA.Interceptors;
@@ -6,6 +7,7 @@ using AppTrack.INFRA.Repositories;
 using Microsoft.EntityFrameworkCore;
 using System;
 using Microsoft.OpenApi.Models;
+using AppTrack.API;
 
 SQLitePCL.Batteries_V2.Init();
 
@@ -13,6 +15,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 
 builder.Services.AddControllers();
+builder.Services.ConfigureServicesOData();
 
 // Swagger
 builder.Services.AddEndpointsApiExplorer();

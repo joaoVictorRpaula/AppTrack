@@ -36,6 +36,26 @@ namespace AppTrack.CORE.Services
 
         public async Task<App> UpsertAsync(App app)
         {
+            var costCenterDb = costCenterRepository
+                .GetAll()
+                .AsNoTracking()
+                .FirstOrDefault(x => x.Id == app.IdCostCenter);
+
+            if (costCenterDb == null)
+            {
+                throw new Exception("Invalid CostCenter");
+            }
+
+            var databaseDb = databaseRepository
+                .GetAll()
+                .AsNoTracking()
+                .FirstOrDefault(x => x.Id == app.IdDatabase);
+
+            if (databaseDb == null)
+            {
+                throw new Exception("Invalid Database");
+            }
+
             var dbApp = app.Id != 0
                 ? await appRepository
                     .GetAll()
@@ -48,11 +68,12 @@ namespace AppTrack.CORE.Services
                 dbApp = new App
                 {
                     Name = app.Name,
+                    Code = app.Code,
+                    InstallationLocation = app.InstallationLocation,
                     IdCostCenter = app.IdCostCenter,
                     IdDatabase = app.IdDatabase,
+                    Status = app.Status,
                     SupportEmail = app.SupportEmail
-                        .Select(se => new SupportEmail { Email = se.Email })
-                        .ToList()
                 };
 
                 await appRepository.Insert(dbApp);

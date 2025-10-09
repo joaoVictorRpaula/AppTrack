@@ -25,13 +25,7 @@ namespace AppTrack.API.Controllers
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] App app)
         {
-            return Ok(await this.appService.InsertAsync(app));
-        }
-
-        [HttpPut]
-        public async Task<IActionResult> Update([FromBody] App app)
-        {
-            return Ok(await this.appService.UpdateAsync(app));
+            return Ok(await this.appService.UpsertAsync(app));
         }
 
         [HttpDelete]

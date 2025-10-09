@@ -10,6 +10,6 @@ namespace AppTrack.DOMAIN
     {
         IQueryable<App> GetAll();
         Task<App> DeleteAsync(int id);
-        Task<App> UpsertAsync(App app)
+        Task<App> UpsertAsync(App app);
     }
 }
