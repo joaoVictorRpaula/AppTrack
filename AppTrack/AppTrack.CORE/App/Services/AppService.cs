@@ -1,5 +1,4 @@
 ﻿using AppTrack.DOMAIN;
-using AppTrack.INFRA.Base.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,41 +7,32 @@ using System.Threading.Tasks;
 
 namespace AppTrack.CORE.Services
 {
-    public class AppService : BaseService<App, IAppRepository>, IAppService
+    public class AppService : IAppService
     {
         private readonly IAppRepository appRepository;
-        public AppService(IAppRepository appRepository) : base(appRepository)
+        public AppService(IAppRepository appRepository)
         {
             this.appRepository = appRepository;
         }
 
-        ////public override IQueryable<App> GetAll()
-        ////{
-        ////    var appsMock = new List<App>
-        ////    {
-        ////        new App
-        ////        {
-        ////            Id = 1,
-        ////            Name = "Sistema de Produção",
-        ////            Code = "SP001",
-        ////            CostCenter = "ABC112",
-        ////            Status = true,
-        ////            Database = "SQL Server",
-        ////            InstallationLocation = "Servidor Local 1"
-        ////        },
-        ////        new App
-        ////        {
-        ////            Id = 2,
-        ////            Name = "Controle de Qualidade",
-        ////            Code = "CQ002",
-        ////            CostCenter = "ABC306",
-        ////            Status = true,
-        ////            Database = "MySQL",
-        ////            InstallationLocation = "Servidor Local 2"
-        ////        }
-        ////    };
+        public async Task<App> DeleteAsync(int id)
+        {
+            return await this.appRepository.Delete(id);
+        }
 
-        ////    return appsMock.AsQueryable();
-        ////}
+        public IQueryable<App> GetAll()
+        {
+            return this.appRepository.GetAll();
+        }
+
+        public async Task<App> InsertAsync(App app)
+        {
+            return await this.appRepository.Insert(app);
+        }
+
+        public async Task<App> UpdateAsync(App app)
+        {
+            return await this.appRepository.Update(app);
+        }
     }
 }

@@ -8,13 +8,18 @@ namespace AppTrack.DOMAIN
 {
     public class App
     {
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public string Code { get; set; }
-        public string CostCenter { get; set; }
-        public bool Status { get; set; }
-        public string Database { get; set; }
-        public string InstallationLocation { get; set; }
-        public IList<SupportEmail> SupportEmail { get; set; }
+        public virtual int Id { get; set; }
+        public virtual string Name { get; set; }
+        public virtual string Code { get; set; }
+        public virtual bool Status { get; set; }
+        public virtual string InstallationLocation { get; set; }
+        public virtual int IdCostCenter { get; set; }
+        public virtual int IdDatabase { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime? ModifiedAt { get; set; }
+        public DateTime? DeletedAt { get; set; }
+        public virtual IList<SupportEmail>? SupportEmail { get; set; }
+        public CostCenter CostCenter { get; set; }
+        public Database Database { get; set; }
     }
 }

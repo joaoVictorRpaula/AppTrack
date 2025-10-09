@@ -6,8 +6,4 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\AppTrack.INFRA\AppTrack.INFRA.csproj" />
-  </ItemGroup>
-
 </Project>

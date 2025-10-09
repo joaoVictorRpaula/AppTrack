@@ -16,12 +16,21 @@ namespace AppTrack.CORE.Mapping
             builder.ToTable("SupportEmail");
             builder.HasKey(x => x.Id);
 
+            builder.HasQueryFilter(x => x.DeletedAt == null);
+
             builder.Property(x => x.Email)
                 .IsRequired()
                 .HasMaxLength(200);
 
             builder.Property(x => x.IdApp)
                 .IsRequired();
+
+            builder.Property(x => x.CreatedAt)
+                  .IsRequired();
+
+            builder.Property(x => x.ModifiedAt);
+
+            builder.Property(x => x.DeletedAt);
 
             builder.HasOne(x => x.App)
                 .WithMany(x => x.SupportEmail)

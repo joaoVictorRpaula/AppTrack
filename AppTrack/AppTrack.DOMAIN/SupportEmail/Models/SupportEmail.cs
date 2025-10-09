@@ -8,9 +8,12 @@ namespace AppTrack.DOMAIN
 {
     public class SupportEmail
     {
-        public int Id {  get; set; }
-        public string Email { get; set; }
-        public int IdApp { get; set; }
-        public App App { get; set; }
+        public virtual int Id {  get; set; }
+        public virtual string Email { get; set; }
+        public virtual int IdApp { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime? ModifiedAt { get; set; }
+        public DateTime? DeletedAt { get; set; }
+        public virtual App App { get; set; }
     }
 }
