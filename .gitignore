@@ -54,3 +54,17 @@ docker-compose*
 *.bak
 *.old
 *.orig
+
+# Angular / Node.js
+node_modules/
+dist/
+tmp/
+out-tsc/
+.angular/
+.angular/cache/
+.angular-build/
+.angular-history/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

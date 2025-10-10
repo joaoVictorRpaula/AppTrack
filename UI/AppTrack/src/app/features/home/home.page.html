@@ -1,0 +1,18 @@
+<mat-drawer-container class="container" autosize>
+  <mat-drawer #drawer class="sidenav" mode="side" [opened]="true">
+    <div class="sidenav-title">
+      <h2>App Track</h2>
+    </div>
+
+    <div class="itens-menu">
+      <div *ngFor="let item of menuItens; trackBy: trackById" class="flex-container" [routerLink]="item.route">
+        <mat-icon class="icon" aria-hidden="false" aria-label="{{item.displayName}} icon" fontIcon="{{item.iconName}}"></mat-icon>
+        <p>{{item.displayName}}</p>
+      </div>
+    </div>
+  </mat-drawer>
+
+  <div class="sidenav-content">
+    <router-outlet></router-outlet>
+  </div>
+</mat-drawer-container>
