@@ -1,10 +1,11 @@
 import { App } from "../../app";
+import { BaseEntity } from "../base-entity";
 
-export interface Database {
-  id: number;
-  databaseName: string;
-  createdAt: Date;
-  modifiedAt?: Date | null;
-  deletedAt?: Date | null;
-  app: App[];
+export interface Database extends BaseEntity {
+  Id: number;
+  DatabaseName: string;
+  CreatedAt: Date;
+  ModifiedAt?: Date | null;
+  DeletedAt?: Date | null;
+  App: App[];
 }

@@ -1,4 +1,4 @@
-<!-- <div class="title-div">
+<div class="title-div">
   <h2>Applications List</h2>
   <button mat-raised-button class="title-div-button" routerLink="form">Adicionar</button>
 </div>
@@ -10,7 +10,6 @@
   </mat-form-field>
 
   <mat-table [dataSource]="dataSource" class="mat-elevation-z8">
-
     <ng-container matColumnDef="Name">
       <mat-header-cell *matHeaderCellDef> Name </mat-header-cell>
       <mat-cell *matCellDef="let item"> {{item.Name}} </mat-cell>
@@ -19,6 +18,26 @@
     <ng-container matColumnDef="Application Code">
       <mat-header-cell *matHeaderCellDef> Code </mat-header-cell>
       <mat-cell *matCellDef="let item">{{item.Code}} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="Cost Center">
+      <mat-header-cell *matHeaderCellDef> Cost Center </mat-header-cell>
+      <mat-cell *matCellDef="let item">{{item.CostCenter.CostCenterCode}} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="Status">
+      <mat-header-cell *matHeaderCellDef> Status </mat-header-cell>
+      <mat-cell *matCellDef="let item">{{item.Status}} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="Database">
+      <mat-header-cell *matHeaderCellDef> Database </mat-header-cell>
+      <mat-cell *matCellDef="let item">{{item.Database.DatabaseName}} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="Installation Local">
+      <mat-header-cell *matHeaderCellDef> Installation Local </mat-header-cell>
+      <mat-cell *matCellDef="let item">{{item.InstallationLocation}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="Actions">
@@ -32,5 +51,4 @@
     <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
     <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
   </mat-table>
-</div> -->
-<p>aaaa</p>
+</div>

@@ -1,3 +1,4 @@
+using AppTrack.API;
 using AppTrack.CORE.Services;
 using AppTrack.CORE.Services;
 using AppTrack.DOMAIN;
@@ -5,9 +6,9 @@ using AppTrack.INFRA.DataAccess;
 using AppTrack.INFRA.Interceptors;
 using AppTrack.INFRA.Repositories;
 using Microsoft.EntityFrameworkCore;
-using System;
 using Microsoft.OpenApi.Models;
-using AppTrack.API;
+using System;
+using System.Text.Json.Serialization;
 
 SQLitePCL.Batteries_V2.Init();
 
@@ -24,7 +25,13 @@ builder.Services.AddCors(options =>
     });
 });
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.Preserve;
+        options.JsonSerializerOptions.WriteIndented = true;
+    });
+
 builder.Services.ConfigureServicesOData();
 
 // Swagger

@@ -6,6 +6,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { AppEndpoint } from '../../../../domain/app/app-endpoint';
 import { SharedModule } from '../../../../shared/shared.module';
+import { CostCenterEndpoint } from '../../../../domain/cost-center/cost-center-endpoint';
+import { CostCenter } from '../../../../domain/cost-center/cost-center';
+import { Database } from '../../../../domain/database/database';
+import { DatabaseEndpoint } from '../../../../domain/database/database-endpoint';
 
 @Component({
   selector: 'app-form',
@@ -17,11 +21,15 @@ export class AppFormComponent implements OnInit {
 
   mainForm : FormGroup;
   id : Number = 0;
+  costCenterList: CostCenter[] = [];
+  databaseList: Database[] = [];
 
   constructor(
     private dialog : MatDialog,
     private route : Router,
     private AppEndpoint : AppEndpoint,
+    private costCenterEndpoint : CostCenterEndpoint,
+    private databaseEndpoint : DatabaseEndpoint,
     private fb: FormBuilder,
     private activeRoute: ActivatedRoute,
     private dialogMessageService : DialogMessageService) 
@@ -35,7 +43,8 @@ export class AppFormComponent implements OnInit {
         IdDatabase: [0],
         SupportEmail: [null],
         CostCenter: [null],
-        Database: [null]
+        Database: [null],
+        InstallationLocation: [null]
       })
       this.activeRoute.queryParams.subscribe(params => {
         this.id = params['id'];
@@ -43,6 +52,13 @@ export class AppFormComponent implements OnInit {
     }
 
   ngOnInit() {
+    this.costCenterEndpoint.get().subscribe(x => {
+      this.costCenterList = x.value
+    }
+    )
+    this.databaseEndpoint.get().subscribe(d => 
+      this.databaseList = d.value
+    )
     if (this.id != 0 && this.id !== undefined)
     {
       this.AppEndpoint.getById(this.id).pipe(catchError((error : any) => {
@@ -51,43 +67,26 @@ export class AppFormComponent implements OnInit {
       }))
       .subscribe(x => {
         this.mainForm.patchValue({
-          id: x.id,
-          name: x.name,
-          code: x.code,
-          status: x.status,
-          installationLocation: x.installationLocation,
-          supportEmail: x.supportEmail,
-          costCenter: x.costCenter,
-          database: x.database
+          id: x.Id,
+          name: x.Name,
+          code: x.Code,
+          status: x.Status,
+          installationLocation: x.InstallationLocation,
+          supportEmail: x.SupportEmail,
+          costCenter: x.CostCenter,
+          database: x.Database
         })
       });
     }
   }
 
   onSubmit(){
-    if (this.id == 0 || this.id == undefined)
-    {
-      this.post();
-    }
-    else{
-      this.put();
-    }
+    this.post();
   }
 
   private post(){
     var item =  this.mainForm.value;
     this.AppEndpoint.post(item).pipe(catchError((error : any) => {
-      this.dialogMessageService.openErrorDialog();
-      return throwError(() => error);
-    }))
-    .subscribe(x => {
-      this.dialogMessageService.openSuccessDialog().afterClosed().subscribe(x => this.route.navigate(['/App']));
-    });
-  }
-
-  private put(){
-    var item =  this.mainForm.value;
-    this.AppEndpoint.put(item).pipe(catchError((error : any) => {
       this.dialogMessageService.openErrorDialog();
       return throwError(() => error);
     }))

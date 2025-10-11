@@ -1,11 +1,12 @@
 import { App } from "../../app";
+import { BaseEntity } from "../base-entity";
 
-export interface SupportEmail {
-  id: number;
-  email: string;
-  idApp: number;
-  createdAt: Date;
-  modifiedAt?: Date | null;
-  deletedAt?: Date | null;
-  app?: App | null;
+export interface SupportEmail extends BaseEntity {
+  Id: number;
+  Email: string;
+  IdApp: number;
+  CreatedAt: Date;
+  ModifiedAt?: Date | null;
+  DeletedAt?: Date | null;
+  App?: App | null;
 }

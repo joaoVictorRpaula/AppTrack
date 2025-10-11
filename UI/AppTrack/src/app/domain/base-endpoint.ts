@@ -2,8 +2,9 @@ import {HttpClient, HttpHeaders} from "@angular/common/http";
 import { Observable } from "rxjs";
 import { OdataListEntity } from "./odata-list-entity";
 import { environment } from "../../environments/environment";
+import { BaseEntity } from "./base-entity";
 
-export abstract class BaseEndpoint<TEntity> {
+export abstract class BaseEndpoint<TEntity extends BaseEntity> {
 
   abstract get endpointOdata(): string;
   abstract get endpoint(): string;
@@ -21,7 +22,7 @@ export abstract class BaseEndpoint<TEntity> {
   }
 
   delete(entity : TEntity): Observable<TEntity>{
-    return this.client.delete<TEntity>(environment.apiUrl + `${this.endpoint}`,{body : entity});
+    return this.client.delete<TEntity>(environment.apiUrl + `${this.endpoint}` +`?id=${entity.Id}`);
   }
 
   post(entity : TEntity): Observable<TEntity>{

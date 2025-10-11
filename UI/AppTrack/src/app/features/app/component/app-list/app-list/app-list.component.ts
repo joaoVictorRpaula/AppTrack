@@ -17,7 +17,8 @@ import { SharedModule } from '../../../../../shared/shared.module';
 export class AppListComponent implements OnInit {
 
   apps : App[] = [];
-  displayedColumns: string[] = ['Name', 'Application Code', 'Cost Center','Database','Status', 'Installation Local'];
+  // displayedColumns: string[] = ['Name', 'Application Code'];
+  displayedColumns: string[] = ['Name', 'Application Code', 'Cost Center','Database','Status', 'Installation Local', 'Actions'];
   dataSource : MatTableDataSource<App> = new MatTableDataSource;
 
   constructor(
@@ -29,9 +30,10 @@ export class AppListComponent implements OnInit {
    }
 
   ngOnInit() {
-    this.appEndpoint.get().subscribe(x => {
+    const queryString = "?expand=CostCenter,Database,SupportEmail";
+    this.appEndpoint.get(queryString).subscribe(x => {
       this.apps = x.value;
-      console.log("Aqui", this.apps)
+      console.log(this.apps);
       this.dataSource = new MatTableDataSource(this.apps)
     })
   }
@@ -41,29 +43,29 @@ export class AppListComponent implements OnInit {
 
     this.dataSource.data = this.apps;
     this.dataSource.data = this.dataSource.data.filter(
-      (entry) => entry.name.toLowerCase().includes(filterValue.toLowerCase()));
+      (entry) => entry.Name.toLowerCase().includes(filterValue.toLowerCase()));
   }
 
-  // edit(app : App)
-  // {
-  //   this.router.navigate(['app/form'], { queryParams: { id: app.id } });
-  // }
+  edit(app : App)
+  {
+    this.router.navigate(['app/form'], { queryParams: { id: app.Id } });
+  }
 
-  // remove(apps : App)
-  // {
-  //   this.dialogMessageService.openConfirmDialog().afterClosed().subscribe(x => {
-  //     if (x)
-  //       {
-  //         this.appEndpoint.delete(apps)
-  //         .pipe(catchError((error : any) => {
-  //           this.dialogMessageService.openErrorDialog(error.error.message);
-  //           return throwError(() => error.error.message);
-  //         }))
-  //         .subscribe(x => {
-  //           this.dialogMessageService.openSuccessDialog().afterClosed().subscribe(x => window.location.reload());
-  //         })
-  //       }
-  //   });
-  // }
+  remove(apps : App)
+  {
+    this.dialogMessageService.openConfirmDialog().afterClosed().subscribe(x => {
+      if (x)
+        {
+          this.appEndpoint.delete(apps)
+          .pipe(catchError((error : any) => {
+            this.dialogMessageService.openErrorDialog(error.error.message);
+            return throwError(() => error.error.message);
+          }))
+          .subscribe(x => {
+            this.dialogMessageService.openSuccessDialog().afterClosed().subscribe(x => window.location.reload());
+          })
+        }
+    });
+  }
 
 }

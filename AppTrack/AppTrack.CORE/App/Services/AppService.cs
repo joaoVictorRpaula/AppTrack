@@ -81,6 +81,9 @@ namespace AppTrack.CORE.Services
             else
             {
                 dbApp.Name = app.Name;
+                dbApp.Code = app.Code;
+                dbApp.InstallationLocation = app.InstallationLocation;
+                dbApp.Status = app.Status;
                 dbApp.IdCostCenter = app.IdCostCenter;
                 dbApp.IdDatabase = app.IdDatabase;
 

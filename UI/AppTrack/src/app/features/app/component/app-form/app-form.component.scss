@@ -25,13 +25,10 @@
     }
 }
 
-.cliente-input-nm{
-    width: 80%;
-}
-
-.produto-input{
+.app-input{
     display: flex;
     padding: 20px;
+    padding-bottom: 0px;
     flex-direction: column;
     &-dsc{
         margin-right: 30px;
@@ -47,6 +44,11 @@
             font-size: 1.2rem;
             margin-bottom: 0px !important;
         }
+    }
+    &-select{
+        width: 30%;
+        padding: 20px;
+        padding-bottom: 0px;
     }
 }
 

@@ -1,10 +1,11 @@
 import { App } from "../../app";
+import { BaseEntity } from "../base-entity";
 
-export interface CostCenter {
-  id: number;
-  costCenterCode: string;
-  createdAt: Date;
-  modifiedAt?: Date | null;
-  deletedAt?: Date | null;
-  app: App[];
+export interface CostCenter extends BaseEntity {
+  Id: number;
+  CostCenterCode: string;
+  CreatedAt: Date;
+  ModifiedAt?: Date | null;
+  DeletedAt?: Date | null;
+  App: App[];
 }
