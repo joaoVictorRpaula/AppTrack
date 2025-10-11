@@ -13,21 +13,24 @@ export class HomePage implements OnInit {
   menuItens: NavItem[] = [
     {
       displayName: 'App',
-      iconName: 'sell',
+      iconName: 'assignment',
       route: 'app',
+      id: 1
+    }
+  ];
+
+  menuAdminItens: NavItem[] = [
+    {
+      displayName: 'Cost Center',
+      iconName: 'business_center',
+      route: 'costcenter',
       id: 1
     },
     {
-      displayName: 'Produtos',
-      iconName: 'inventory_2',
-      route: 'produto',
+      displayName: 'Database',
+      iconName: 'storage',
+      route: 'database',
       id: 2
-    },
-    {
-      displayName: 'Clientes',
-      iconName: 'person',
-      route: 'cliente',
-      id: 3
     }
   ];
 

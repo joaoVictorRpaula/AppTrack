@@ -22,6 +22,7 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+    width: 100%;
 
     .flex-container {
       display: flex;
@@ -42,6 +43,7 @@
         margin: 0;
         font-family: 'Roboto', sans-serif;
         font-weight: 500;
+        font-size: 1rem;
       }
 
       &:hover {
@@ -61,7 +63,35 @@
   color: #333;
 }
 
+.expand-menu{
+    background: #2f384e;
+    color: white;
+    box-shadow: none !important;
+    &-header{
+      padding: 0px;
+    }
+    // &:hover {
+    //   background-color: #414c68;
+    //   color: #80cbc4;
+    //   --mat-expansion-header-indicator-color: #80cbc4;
+
+    //   mat-icon {
+    //     color: #80cbc4 !important;
+    //   }
+    // }
+}
+
 .mat-drawer{
   border-top-right-radius:0;
   border-bottom-right-radius:0;
+}
+
+:host {
+  --mat-expansion-header-indicator-color: white;
+  --mat-expansion-header-hover-state-layer-color: #414c68 ;
+}
+
+:host ::ng-deep .mat-expansion-indicator {
+  padding-right: 8px;
+  padding-left: 8px;
 }

@@ -1,0 +1,61 @@
+<div class="title-div">
+  <h2>Add Database</h2>
+</div>
+
+<form class="main-form" [formGroup]="mainForm" (ngSubmit)="onSubmit()">
+  <div class="input-div">
+    <h2>app</h2>
+  </div>
+    <div class="app-input">
+        <mat-form-field class="">
+          <mat-label>Name</mat-label>
+          <input matInput maxlength="100" placeholder="App name" type="text" formControlName="Name">
+        </mat-form-field>
+    </div>
+    <div class="app-input">
+      <mat-form-field class="">
+        <mat-label>Application Code</mat-label>
+        <input matInput maxlength="50" placeholder="Application Code" type="text" formControlName="Code">
+      </mat-form-field>
+  </div>
+  
+  <mat-form-field class="app-input-select" appearance="fill">
+    <mat-label>Cost Center</mat-label>
+    <input type="text"
+          placeholder="Choose the Cost Center"
+          aria-label="Cost Center"
+          matInput
+          formControlName="CostCenter"
+          [matAutocomplete]="autoCostCenter">
+    <mat-autocomplete #autoCostCenter="matAutocomplete">
+      <mat-option *ngFor="let item of costCenterList" [value]="item.CostCenterCode">
+        {{item.CostCenterCode}}
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <mat-form-field class="app-input-select" appearance="fill">
+    <mat-label>Database</mat-label>
+    <input type="text"
+          placeholder="Choose the Database"
+          aria-label="Database"
+          matInput
+          formControlName="Database"
+          [matAutocomplete]="autoDatabase">
+    <mat-autocomplete #autoDatabase="matAutocomplete">
+      <mat-option *ngFor="let item of databaseList" [value]="item.DatabaseName">
+        {{item.DatabaseName}}
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <div class="app-input">
+      <mat-form-field class="">
+        <mat-label>Installation Local</mat-label>
+        <input matInput maxlength="50" placeholder="Installation Local" type="text" formControlName="InstallationLocation">
+      </mat-form-field>
+  </div>
+</form>
+<div class="submit-div">
+  <button mat-raised-button class="input-div-button" (click)="onSubmit()" [disabled]="!mainForm.valid" [class.disabled]="!mainForm.valid" >Salvar</button>
+</div>

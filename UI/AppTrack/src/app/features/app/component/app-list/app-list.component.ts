@@ -3,10 +3,10 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { catchError, throwError } from 'rxjs';
 import { Router } from '@angular/router';
-import { App } from '../../../../../domain/app/app';
-import { AppEndpoint } from '../../../../../domain/app/app-endpoint';
-import { DialogMessageService } from '../../../../../shared/dialog-message/dialog-message.service';
-import { SharedModule } from '../../../../../shared/shared.module';
+import { App } from '../../../../domain/app/app';
+import { AppEndpoint } from '../../../../domain/app/app-endpoint';
+import { DialogMessageService } from '../../../../shared/dialog-message/dialog-message.service';
+import { SharedModule } from '../../../../shared/shared.module';
 
 @Component({
   selector: 'app-list',

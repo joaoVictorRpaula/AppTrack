@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Routes } from '@angular/router';
 import { AppPage } from './app.page';
-import { AppListComponent } from './component/app-list/app-list/app-list.component';
+import { AppListComponent } from './component/app-list/app-list.component';
 import { AppFormComponent } from './component/app-form/app-form.component';
 
 const routes: Routes = [

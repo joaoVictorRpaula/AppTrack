@@ -12,6 +12,14 @@ const routes: Routes = [
         path:"app",
         loadChildren:() => import('../app/app.module').then(x => x.AppModule)
       },
+      {
+        path:"costcenter",
+        loadChildren:() => import('../costcenter/costcenter.module').then(x => x.CostCenterModule)
+      },
+      {
+        path:"database",
+        loadChildren:() => import('../database/database.module').then(x => x.DatabaseModule)
+      },
     ]
   }
 ]
