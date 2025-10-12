@@ -45,5 +45,12 @@ namespace AppTrack.INFRA.Repositories
             await this.dbContext.SaveChangesAsync();
             return costcenter;
         }
+
+        public CostCenter GetById(int id)
+        {
+            var costCenterDb = this.dbContext.CostCenters.FirstOrDefault(x => x.Id == id);
+
+            return costCenterDb;
+        }
     }
 }

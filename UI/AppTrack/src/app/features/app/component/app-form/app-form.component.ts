@@ -1,6 +1,6 @@
 import { DialogMessageService } from './../../../../shared/dialog-message/dialog-message.service';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
@@ -41,10 +41,10 @@ export class AppFormComponent implements OnInit {
         Status: [0],
         IdCostCenter: [0],
         IdDatabase: [0],
-        SupportEmail: [null],
         CostCenter: [null],
         Database: [null],
-        InstallationLocation: [null]
+        InstallationLocation: [null],
+        SupportEmail: this.fb.array([])
       })
       this.activeRoute.queryParams.subscribe(params => {
         this.id = params['id'];
@@ -80,7 +80,21 @@ export class AppFormComponent implements OnInit {
     }
   }
 
+  get supportEmails(): FormArray {
+    return this.mainForm.get('SupportEmail') as FormArray;
+  }
+
+  displayDatabaseName(database: any): string {
+    return database ? database.DatabaseName : '';
+  }
+
+  displayCostCenterName(costCenter: any): string {
+    return costCenter ? costCenter.CostCenterCode : '';
+  }
+
   onSubmit(){
+    this.mainForm.get('CostCenter')?.setValue(null);
+    this.mainForm.get('Database')?.setValue(null);
     this.post();
   }
 
@@ -91,7 +105,36 @@ export class AppFormComponent implements OnInit {
       return throwError(() => error);
     }))
     .subscribe(x => {
-      this.dialogMessageService.openSuccessDialog().afterClosed().subscribe(x => this.route.navigate(['/App']));
+      this.dialogMessageService.openSuccessDialog().afterClosed().subscribe(x => this.route.navigate(['/app']));
     });
+  }
+  
+  private createSupportEmail(email?: any): FormGroup {
+    return this.fb.group({
+      Id: [email?.Id || 0],
+      Email: [email?.Email || '', Validators.required]
+    });
+  }
+
+  addSupportEmail() {
+    this.supportEmails.push(this.createSupportEmail());
+  }
+
+  removeSupportEmail(index: number) {
+    this.supportEmails.removeAt(index);
+  }
+
+  onDatabaseSelected(database: any) {
+    if (database) {
+      this.mainForm.get('Database')?.setValue(database);
+      this.mainForm.get('IdDatabase')?.setValue(database.Id);
+    }
+  }
+
+  onCostCenterSelected(CostCenter: any) {
+    if (CostCenter) {
+      this.mainForm.get('CostCenter')?.setValue(CostCenter);
+      this.mainForm.get('IdCostCenter')?.setValue(CostCenter.Id);
+    }
   }
 }

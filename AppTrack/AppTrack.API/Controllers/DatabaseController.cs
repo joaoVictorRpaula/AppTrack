@@ -47,5 +47,19 @@ namespace AppTrack.API.Controllers
                 return BadRequest(new { message = ex.Message });
             }
         }
+
+        [HttpGet]
+        [Route("{id}")]
+        public IActionResult GetById(int id)
+        {
+            var database = this.databaseService.GetById(id);
+
+            if (database == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(database);
+        }
     }
 }

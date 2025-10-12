@@ -12,5 +12,6 @@ namespace AppTrack.DOMAIN
         Task<Database> Delete(int id);
         Task<Database> Update(Database database);
         Task<Database> Insert(Database database);
+        Database GetById(int id);
     }
 }

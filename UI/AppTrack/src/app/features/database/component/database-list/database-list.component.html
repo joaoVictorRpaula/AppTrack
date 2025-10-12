@@ -1,43 +1,23 @@
 <div class="title-div">
-  <h2>Applications List</h2>
+  <h2>Database List</h2>
   <button mat-raised-button class="title-div-button" routerLink="form">Adicionar</button>
 </div>
 
 <div class="list-div">
   <mat-form-field>
     <mat-label>Filter</mat-label>
-    <input matInput (keyup)="applyFilter($event)" placeholder="Nome do cliente, ou descrição do produto" #input>
+    <input matInput (keyup)="applyFilter($event)" placeholder="Database name" #input>
   </mat-form-field>
 
   <mat-table [dataSource]="dataSource" class="mat-elevation-z8">
-    <ng-container matColumnDef="Name">
-      <mat-header-cell *matHeaderCellDef> Name </mat-header-cell>
-      <mat-cell *matCellDef="let item"> {{item.Name}} </mat-cell>
+    <ng-container matColumnDef="DatabaseName">
+      <mat-header-cell *matHeaderCellDef> Database Name </mat-header-cell>
+      <mat-cell *matCellDef="let item"> {{item.DatabaseName}} </mat-cell>
     </ng-container>
 
-    <ng-container matColumnDef="Application Code">
-      <mat-header-cell *matHeaderCellDef> Code </mat-header-cell>
-      <mat-cell *matCellDef="let item">{{item.Code}} </mat-cell>
-    </ng-container>
-
-    <ng-container matColumnDef="Cost Center">
-      <mat-header-cell *matHeaderCellDef> Cost Center </mat-header-cell>
-      <mat-cell *matCellDef="let item">{{item.CostCenter.CostCenterCode}} </mat-cell>
-    </ng-container>
-
-    <ng-container matColumnDef="Status">
-      <mat-header-cell *matHeaderCellDef> Status </mat-header-cell>
-      <mat-cell *matCellDef="let item">{{item.Status}} </mat-cell>
-    </ng-container>
-
-    <ng-container matColumnDef="Database">
-      <mat-header-cell *matHeaderCellDef> Database </mat-header-cell>
-      <mat-cell *matCellDef="let item">{{item.Database.DatabaseName}} </mat-cell>
-    </ng-container>
-
-    <ng-container matColumnDef="Installation Local">
-      <mat-header-cell *matHeaderCellDef> Installation Local </mat-header-cell>
-      <mat-cell *matCellDef="let item">{{item.InstallationLocation}} </mat-cell>
+    <ng-container matColumnDef="CreatedAt">
+      <mat-header-cell *matHeaderCellDef> Created date </mat-header-cell>
+      <mat-cell *matCellDef="let item">{{ item.CreatedAt | date:'dd/MM/yyyy HH:mm' }}</mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="Actions">

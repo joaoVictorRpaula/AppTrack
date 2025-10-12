@@ -47,5 +47,12 @@ namespace AppTrack.INFRA.Repositories
         {
             await this.dbContext.SaveChangesAsync();
         }
+
+        public App GetById(int id)
+        {
+            var appDb = this.dbContext.Apps.FirstOrDefault(x => x.Id == id);
+
+            return appDb;
+        }
     }
 }

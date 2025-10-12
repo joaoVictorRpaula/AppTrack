@@ -93,6 +93,10 @@ namespace AppTrack.CORE.Services
             await appRepository.SaveChangesAsync();
             return dbApp;
         }
+        public App GetById(int id)
+        {
+            return this.appRepository.GetById(id);
+        }
 
         /// <summary>
         /// Manages a collection of child entities: adds new ones, removes missing ones, and keeps the existing ones.

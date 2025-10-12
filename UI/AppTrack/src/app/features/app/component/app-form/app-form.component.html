@@ -4,7 +4,7 @@
 
 <form class="main-form" [formGroup]="mainForm" (ngSubmit)="onSubmit()">
   <div class="input-div">
-    <h2>app</h2>
+    <h2>Application</h2>
   </div>
     <div class="app-input">
         <mat-form-field class="">
@@ -20,16 +20,18 @@
   </div>
   
   <mat-form-field class="app-input-select" appearance="fill">
-    <mat-label>Cost Center</mat-label>
+    <mat-label>CostCenter</mat-label>
     <input type="text"
           placeholder="Choose the Cost Center"
-          aria-label="Cost Center"
+          aria-label="CostCenter"
           matInput
           formControlName="CostCenter"
           [matAutocomplete]="autoCostCenter">
-    <mat-autocomplete #autoCostCenter="matAutocomplete">
-      <mat-option *ngFor="let item of costCenterList" [value]="item.CostCenterCode">
-        {{item.CostCenterCode}}
+    <mat-autocomplete #autoCostCenter="matAutocomplete" 
+          [displayWith]="displayCostCenterName" 
+          (optionSelected)="onCostCenterSelected($event.option.value)">
+      <mat-option *ngFor="let item of costCenterList" [value]="item">
+        {{ item.CostCenterCode }}
       </mat-option>
     </mat-autocomplete>
   </mat-form-field>
@@ -42,9 +44,11 @@
           matInput
           formControlName="Database"
           [matAutocomplete]="autoDatabase">
-    <mat-autocomplete #autoDatabase="matAutocomplete">
-      <mat-option *ngFor="let item of databaseList" [value]="item.DatabaseName">
-        {{item.DatabaseName}}
+    <mat-autocomplete #autoDatabase="matAutocomplete" 
+          [displayWith]="displayDatabaseName" 
+          (optionSelected)="onDatabaseSelected($event.option.value)">
+      <mat-option *ngFor="let item of databaseList" [value]="item">
+        {{ item.DatabaseName }}
       </mat-option>
     </mat-autocomplete>
   </mat-form-field>
@@ -54,6 +58,23 @@
         <mat-label>Installation Local</mat-label>
         <input matInput maxlength="50" placeholder="Installation Local" type="text" formControlName="InstallationLocation">
       </mat-form-field>
+  </div>
+  <div class="email-div">
+    <h3>Support Emails</h3>
+    <div formArrayName="SupportEmail">
+      <div *ngFor="let email of supportEmails.controls; let i = index" [formGroupName]="i" class="email-input">
+          <mat-form-field style="width: 90%;">
+            <mat-label>Support Email {{ i + 1 }}</mat-label>
+            <input matInput maxlength="50" placeholder="support@email.com" type="text" formControlName="Email">
+          </mat-form-field>
+        <button mat-icon-button color="warn" type="button" (click)="removeSupportEmail(i)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>    
+    </div>
+    <button matFab type="button" aria-label="add email" (click)="addSupportEmail()">
+      <mat-icon>add</mat-icon>
+    </button>
   </div>
 </form>
 <div class="submit-div">

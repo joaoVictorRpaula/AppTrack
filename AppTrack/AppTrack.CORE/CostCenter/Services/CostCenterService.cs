@@ -25,6 +25,11 @@ namespace AppTrack.CORE.Services
             return this.costCenterRepository.GetAll();
         }
 
+        public CostCenter GetById(int id)
+        {
+            return this.costCenterRepository.GetById(id);
+        }
+
         public async Task<CostCenter> InsertAsync(CostCenter costCenter)
         {
             return await this.costCenterRepository.Insert(costCenter);

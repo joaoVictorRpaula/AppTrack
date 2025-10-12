@@ -22,4 +22,8 @@ export class CostCenterEndpoint extends BaseEndpoint<CostCenter> {
   constructor(private httpClient : HttpClient) {
     super(httpClient)
   }
+
+  getById(id : Number, queryString? : string): Observable<CostCenter>{
+    return this.httpClient.get<CostCenter>(environment.apiUrl + `${this.endpoint}` + `/${id}`)
+  }
 }

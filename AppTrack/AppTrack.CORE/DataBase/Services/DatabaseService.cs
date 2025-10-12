@@ -25,6 +25,11 @@ namespace AppTrack.CORE.Services
             return this.databaseRepository.GetAll();
         }
 
+        public Database GetById(int id)
+        {
+            return this.databaseRepository.GetById(id);
+        }
+
         public async Task<Database> InsertAsync(Database database)
         {
             return await this.databaseRepository.Insert(database);

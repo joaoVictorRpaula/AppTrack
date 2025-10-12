@@ -17,7 +17,6 @@ import { SharedModule } from '../../../../shared/shared.module';
 export class AppListComponent implements OnInit {
 
   apps : App[] = [];
-  // displayedColumns: string[] = ['Name', 'Application Code'];
   displayedColumns: string[] = ['Name', 'Application Code', 'Cost Center','Database','Status', 'Installation Local', 'Actions'];
   dataSource : MatTableDataSource<App> = new MatTableDataSource;
 
@@ -33,7 +32,6 @@ export class AppListComponent implements OnInit {
     const queryString = "?expand=CostCenter,Database,SupportEmail";
     this.appEndpoint.get(queryString).subscribe(x => {
       this.apps = x.value;
-      console.log(this.apps);
       this.dataSource = new MatTableDataSource(this.apps)
     })
   }
@@ -43,7 +41,9 @@ export class AppListComponent implements OnInit {
 
     this.dataSource.data = this.apps;
     this.dataSource.data = this.dataSource.data.filter(
-      (entry) => entry.Name.toLowerCase().includes(filterValue.toLowerCase()));
+      (entry) => entry.Name.toLowerCase().includes(filterValue.toLowerCase()) ||
+                 entry.Code.toLowerCase().includes(filterValue.toLowerCase())
+      )
   }
 
   edit(app : App)

@@ -47,5 +47,19 @@ namespace AppTrack.API.Controllers
                 return BadRequest(new { message = ex.Message });
             }
         }
+
+        [HttpGet]
+        [Route("{id}")]
+        public IActionResult GetById(int id)
+        {
+            var costCenter = this.costCenterService.GetById(id);
+
+            if (costCenter == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(costCenter);
+        }
     }
 }

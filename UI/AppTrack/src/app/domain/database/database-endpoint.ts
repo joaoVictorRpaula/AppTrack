@@ -22,4 +22,8 @@ export class DatabaseEndpoint extends BaseEndpoint<Database> {
   constructor(private httpClient : HttpClient) {
     super(httpClient)
   }
+
+  getById(id : Number, queryString? : string): Observable<Database>{
+    return this.httpClient.get<Database>(environment.apiUrl + `${this.endpoint}` + `/${id}`)
+  }
 }

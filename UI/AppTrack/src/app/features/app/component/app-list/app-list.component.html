@@ -6,7 +6,7 @@
 <div class="list-div">
   <mat-form-field>
     <mat-label>Filter</mat-label>
-    <input matInput (keyup)="applyFilter($event)" placeholder="Nome do cliente, ou descrição do produto" #input>
+    <input matInput (keyup)="applyFilter($event)" placeholder="App name, or app code" #input>
   </mat-form-field>
 
   <mat-table [dataSource]="dataSource" class="mat-elevation-z8">

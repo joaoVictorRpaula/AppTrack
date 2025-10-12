@@ -11,5 +11,6 @@ namespace AppTrack.DOMAIN
         IQueryable<App> GetAll();
         Task<App> DeleteAsync(int id);
         Task<App> UpsertAsync(App app);
+        App GetById(int id);
     }
 }

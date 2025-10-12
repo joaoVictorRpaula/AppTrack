@@ -13,6 +13,6 @@ namespace AppTrack.DOMAIN
         public DateTime CreatedAt { get; set; }
         public DateTime? ModifiedAt { get; set; }
         public DateTime? DeletedAt { get; set; }
-        public IList<App> App { get; set; }
+        public IList<App>? App { get; set; }
     }
 }
