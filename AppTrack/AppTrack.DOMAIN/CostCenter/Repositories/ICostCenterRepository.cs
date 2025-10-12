@@ -13,5 +13,6 @@ namespace AppTrack.DOMAIN
         Task<CostCenter> Update(CostCenter costCenter);
         Task<CostCenter> Insert(CostCenter costCenter);
         CostCenter GetById(int id);
+        Task SaveChangesAsync();
     }
 }

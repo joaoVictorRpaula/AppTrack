@@ -28,21 +28,18 @@ namespace AppTrack.INFRA.Repositories
 
             this.dbContext.Entry(database).State = EntityState.Deleted;
 
-            await this.dbContext.SaveChangesAsync();
             return database;
         }
 
         public async Task<Database> Update(Database database)
         {
             this.dbContext.Update(database);
-            await this.dbContext.SaveChangesAsync();
             return database;
         }
 
         public async Task<Database> Insert(Database database)
         {
             this.dbContext.Add(database);
-            await this.dbContext.SaveChangesAsync();
             return database;
         }
 
@@ -51,6 +48,11 @@ namespace AppTrack.INFRA.Repositories
             var databaseDb = this.dbContext.Databases.FirstOrDefault(x => x.Id == id);
 
             return databaseDb;
+        }
+
+        public async Task SaveChangesAsync()
+        {
+            await this.dbContext.SaveChangesAsync();
         }
     }
 }

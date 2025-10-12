@@ -13,5 +13,6 @@ namespace AppTrack.DOMAIN
         Task<Database> Update(Database database);
         Task<Database> Insert(Database database);
         Database GetById(int id);
+        Task SaveChangesAsync();
     }
 }

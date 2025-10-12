@@ -28,21 +28,18 @@ namespace AppTrack.INFRA.Repositories
 
             this.dbContext.Entry(costCenter).State = EntityState.Deleted;
 
-            await this.dbContext.SaveChangesAsync();
             return costCenter;
         }
 
         public async Task<CostCenter> Update(CostCenter costcenter)
         {
             this.dbContext.Update(costcenter);
-            await this.dbContext.SaveChangesAsync();
             return costcenter;
         }
 
         public async Task<CostCenter> Insert(CostCenter costcenter)
         {
             this.dbContext.Add(costcenter);
-            await this.dbContext.SaveChangesAsync();
             return costcenter;
         }
 
@@ -51,6 +48,11 @@ namespace AppTrack.INFRA.Repositories
             var costCenterDb = this.dbContext.CostCenters.FirstOrDefault(x => x.Id == id);
 
             return costCenterDb;
+        }
+
+        public async Task SaveChangesAsync()
+        {
+            await this.dbContext.SaveChangesAsync();
         }
     }
 }

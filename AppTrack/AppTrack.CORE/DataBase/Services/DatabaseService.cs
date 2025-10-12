@@ -17,7 +17,9 @@ namespace AppTrack.CORE.Services
 
         public async Task<Database> DeleteAsync(int id)
         {
-            return await this.databaseRepository.Delete(id);
+            var databaseDb = await this.databaseRepository.Delete(id);
+            this.databaseRepository.SaveChangesAsync();
+            return databaseDb;
         }
 
         public IQueryable<Database> GetAll()
@@ -32,12 +34,16 @@ namespace AppTrack.CORE.Services
 
         public async Task<Database> InsertAsync(Database database)
         {
-            return await this.databaseRepository.Insert(database);
+            var databaseDb =  await this.databaseRepository.Insert(database);
+            this.databaseRepository.SaveChangesAsync();
+            return databaseDb;
         }
 
         public async Task<Database> UpdateAsync(Database database)
         {
-            return await this.databaseRepository.Update(database);
+            var databaseDb = await this.databaseRepository.Update(database);
+            this.databaseRepository.SaveChangesAsync();
+            return databaseDb;
         }
     }
 }
