@@ -93,7 +93,7 @@ namespace AppTrack.Tests.Repositories
             var originalCode = db.DatabaseName;
 
             db.DatabaseName = "UpdatedDB";
-            await repo.Update(db);
+            repo.Update(db);
             await repo.SaveChangesAsync();
 
             var updated = context.Databases.First(x => x.Id == db.Id);

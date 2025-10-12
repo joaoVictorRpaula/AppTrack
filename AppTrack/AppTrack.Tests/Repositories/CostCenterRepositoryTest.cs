@@ -130,7 +130,7 @@ namespace AppTrack.Tests.Repositories
             var repo = new CostCenterRepository(context);
 
             costCenter.CostCenterCode = "NewName";
-            await repo.Update(costCenter);
+            repo.Update(costCenter);
             await repo.SaveChangesAsync();
 
             var updated = context.CostCenters.First(c => c.Id == costCenter.Id);

@@ -25,7 +25,7 @@ namespace AppTrack.CORE.Services
         public async Task<App> DeleteAsync(int id)
         {
             var app = await this.appRepository.Delete(id);
-            this.appRepository.SaveChangesAsync();
+            await this.appRepository.SaveChangesAsync();
             return app;
         }
 

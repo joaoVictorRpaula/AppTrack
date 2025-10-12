@@ -31,7 +31,7 @@ namespace AppTrack.INFRA.Repositories
             return database;
         }
 
-        public async Task<Database> Update(Database database)
+        public Database Update(Database database)
         {
             this.dbContext.Update(database);
             return database;
@@ -39,7 +39,7 @@ namespace AppTrack.INFRA.Repositories
 
         public async Task<Database> Insert(Database database)
         {
-            this.dbContext.Add(database);
+            await this.dbContext.AddAsync(database);
             return database;
         }
 

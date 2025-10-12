@@ -121,32 +121,6 @@ namespace AppTrack.Tests.Repositories
         }
 
         [Fact]
-        public async Task Update_ShouldModifyExistingApp()
-        {
-            using var context = CreateContext();
-            var app = new App
-            {
-                Name = "OldName",
-                Code = "U01",
-                InstallationLocation = "Server1",
-                IdCostCenter = 1,
-                IdDatabase = 1,
-                Status = 1
-            };
-            context.Apps.Add(app);
-            await context.SaveChangesAsync();
-
-            var repo = new AppRepository(context);
-
-            app.Name = "NewName";
-            await repo.Update(app);
-            await repo.SaveChangesAsync();
-
-            var updated = context.Apps.First();
-            Assert.Equal("NewName", updated.Name);
-        }
-
-        [Fact]
         public async Task Delete_ShouldReturnNull_WhenAppNotFound()
         {
             using var context = CreateContext();

@@ -18,7 +18,7 @@ namespace AppTrack.CORE.Services
         public async Task<CostCenter> DeleteAsync(int id)
         {
             var costCenter = await this.costCenterRepository.Delete(id);
-            this.costCenterRepository.SaveChangesAsync();
+            await this.costCenterRepository.SaveChangesAsync();
             return costCenter;
         }
 
@@ -35,14 +35,14 @@ namespace AppTrack.CORE.Services
         public async Task<CostCenter> InsertAsync(CostCenter costCenter)
         {
             var costCenterDb = await this.costCenterRepository.Insert(costCenter);
-            this.costCenterRepository.SaveChangesAsync();
+            await this.costCenterRepository.SaveChangesAsync();
             return costCenterDb;
         }
 
         public async Task<CostCenter> UpdateAsync(CostCenter costCenter)
         {
-            var costCenterDb = await this.costCenterRepository.Update(costCenter);
-            this.costCenterRepository.SaveChangesAsync();
+            var costCenterDb = this.costCenterRepository.Update(costCenter);
+            await this.costCenterRepository.SaveChangesAsync();
             return costCenterDb;
         }
     }

@@ -31,7 +31,7 @@ namespace AppTrack.INFRA.Repositories
             return costCenter;
         }
 
-        public async Task<CostCenter> Update(CostCenter costcenter)
+        public CostCenter Update(CostCenter costcenter)
         {
             this.dbContext.Update(costcenter);
             return costcenter;
@@ -39,7 +39,7 @@ namespace AppTrack.INFRA.Repositories
 
         public async Task<CostCenter> Insert(CostCenter costcenter)
         {
-            this.dbContext.Add(costcenter);
+            await this.dbContext.AddAsync(costcenter);
             return costcenter;
         }
 

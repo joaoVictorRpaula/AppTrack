@@ -67,7 +67,7 @@ namespace AppTrack.Tests.Services
         {
             var db = new Database { Id = 1, DatabaseName = "UpdatedDB" };
             _databaseRepoMock.Setup(r => r.Update(It.IsAny<Database>()))
-                .ReturnsAsync(db);
+                .Returns(db);
 
             var result = await _service.UpdateAsync(db);
 

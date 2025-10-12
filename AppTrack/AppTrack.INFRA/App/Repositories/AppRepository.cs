@@ -31,12 +31,6 @@ namespace AppTrack.INFRA.Repositories
             return app;
         }
 
-        public async Task<App> Update(App app)
-        {
-            this.dbContext.Update(app);
-            return app;
-        }
-
         public async Task<App> Insert(App app)
         {
             await this.dbContext.AddAsync(app);

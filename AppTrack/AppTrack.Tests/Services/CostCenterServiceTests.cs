@@ -65,7 +65,7 @@ namespace AppTrack.Tests.Services
         public async Task UpdateAsync_ShouldUpdateAndSaveChanges()
         {
             var costCenter = new CostCenter { Id = 1, CostCenterCode = "CC01" };
-            _repositoryMock.Setup(r => r.Update(costCenter)).ReturnsAsync(costCenter);
+            _repositoryMock.Setup(r => r.Update(costCenter)).Returns(costCenter);
 
             var result = await _service.UpdateAsync(costCenter);
 
