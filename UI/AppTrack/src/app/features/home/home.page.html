@@ -1,0 +1,35 @@
+<mat-drawer-container class="container" autosize>
+  <mat-drawer #drawer class="sidenav" mode="side" [opened]="true">
+    <div class="sidenav-title">
+      <h2>App Track</h2>
+    </div>
+
+    <div class="itens-menu">
+      <div *ngFor="let item of menuItens; trackBy: trackById" class="flex-container" [routerLink]="item.route">
+        <mat-icon class="icon" aria-hidden="false" aria-label="{{item.displayName}} icon" fontIcon="{{item.iconName}}"></mat-icon>
+        <p>{{item.displayName}}</p>
+      </div>
+    </div>
+
+    <mat-expansion-panel class="expand-menu">
+      <mat-expansion-panel-header class="expand-menu-header">
+        <div class="itens-menu">
+          <div class="flex-container">
+            <mat-icon class="icon" aria-hidden="false" aria-label="settings icon" fontIcon="settings"></mat-icon>
+            <p>Admin</p>
+          </div>
+        </div>
+      </mat-expansion-panel-header>
+       <div class="itens-menu">
+        <div *ngFor="let item of menuAdminItens; trackBy: trackById" class="flex-container" [routerLink]="item.route">
+          <mat-icon class="icon" aria-hidden="false" aria-label="{{item.displayName}} icon" fontIcon="{{item.iconName}}"></mat-icon>
+          <p>{{item.displayName}}</p>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-drawer>
+
+  <div class="sidenav-content">
+    <router-outlet></router-outlet>
+  </div>
+</mat-drawer-container>

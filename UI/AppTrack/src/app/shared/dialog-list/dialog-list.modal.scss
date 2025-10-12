@@ -1,0 +1,66 @@
+.dialog-title {
+  text-align: center;
+  font-weight: 600;
+  color: #2f384e;
+  margin-bottom: 8px;
+}
+
+.dialog-content {
+  max-height: 300px;
+  overflow-y: auto;
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.listItem-div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #e4e4e4;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.listItem-icon {
+  color: #3f51b5;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.listItem-line {
+  flex: 1;
+  font-size: 14px;
+  color: #333;
+  word-break: break-all;
+}
+
+.listItem-icon-end {
+  color: #555;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #3f51b5;
+  }
+}
+
+.button-div {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+
+  button {
+    background-color: #2f384e;
+    color: #fff;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: #404b67;
+    }
+  }
+}

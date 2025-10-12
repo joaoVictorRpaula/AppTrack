@@ -1,0 +1,70 @@
+# Build Folders
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+.vs
+
+# Rider
+.idea/
+
+# Local DB
+*.db
+*.db-shm
+*.db-wal
+
+# Entity Framework Migrations (opcional: mantenha se quiser versionar migrations)
+# AppTrack.CORE/Migrations/
+
+# Dotnet
+*.dotCover
+*.ncrunch*
+*.coverage
+*.log
+*.vsix
+*.DS_Store
+
+# ASP.NET
+wwwroot/lib/
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ASP.NET temporary files
+appsettings*.local.json
+
+# Docker files (se houver)
+Dockerfile*
+docker-compose*
+
+# Backup files
+*.bak
+*.old
+*.orig
+
+# Angular / Node.js
+node_modules/
+dist/
+tmp/
+out-tsc/
+.angular/
+.angular/cache/
+.angular-build/
+.angular-history/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

@@ -1,0 +1,18 @@
+<div class="title-div">
+  <h2>Add cost center</h2>
+</div>
+
+<form class="main-form" [formGroup]="mainForm" (ngSubmit)="onSubmit()">
+  <div class="input-div">
+    <h2>Cost Center</h2>
+  </div>
+    <div class="app-input">
+        <mat-form-field class="">
+          <mat-label>Cost center code</mat-label>
+          <input matInput maxlength="6" placeholder="Ex: ABC123" type="text" formControlName="CostCenterCode">
+        </mat-form-field>
+    </div>
+</form>
+<div class="submit-div">
+  <button mat-raised-button class="input-div-button" (click)="onSubmit()" [disabled]="!mainForm.valid" [class.disabled]="!mainForm.valid" >Salvar</button>
+</div>

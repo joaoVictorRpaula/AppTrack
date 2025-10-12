@@ -1,0 +1,19 @@
+<h2 mat-dialog-title class="dialog-title">{{ data.listName }}</h2>
+
+<mat-dialog-content class="dialog-content">
+  <mat-list>
+    <mat-list-item *ngFor="let item of data.listValues" class="listItem">
+      <div class="listItem-div">
+        <mat-icon class="listItem-icon">{{data.listIcon}}</mat-icon>
+        <div class="listItem-line" matLine>{{ item }}</div>
+        <mat-icon class="listItem-icon-end" matTooltip="Copy item" (click)="copyToClipboard(item)">content_copy</mat-icon>
+      </div>
+    </mat-list-item>
+  </mat-list>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="button-div">
+  <button mat-stroked-button color="primary" (click)="closeDialog(false)">
+    Fechar
+  </button>
+</mat-dialog-actions>

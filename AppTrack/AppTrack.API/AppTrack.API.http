@@ -1,0 +1,6 @@
+@AppTrack.API_HostAddress = http://localhost:5189
+
+GET {{AppTrack.API_HostAddress}}/api/App
+Accept: application/json
+
+###

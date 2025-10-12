@@ -1,0 +1,18 @@
+<div class="title-div">
+  <h2>Add database</h2>
+</div>
+
+<form class="main-form" [formGroup]="mainForm" (ngSubmit)="onSubmit()">
+  <div class="input-div">
+    <h2>Database</h2>
+  </div>
+    <div class="app-input">
+        <mat-form-field class="">
+          <mat-label>Database name</mat-label>
+          <input matInput maxlength="100" placeholder="Ex: MS SQL SERVER" type="text" formControlName="DatabaseName">
+        </mat-form-field>
+    </div>
+</form>
+<div class="submit-div">
+  <button mat-raised-button class="input-div-button" (click)="onSubmit()" [disabled]="!mainForm.valid" [class.disabled]="!mainForm.valid" >Salvar</button>
+</div>

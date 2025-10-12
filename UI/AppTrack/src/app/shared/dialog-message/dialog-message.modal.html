@@ -1,0 +1,27 @@
+<div class="container">
+  <div class="main-div">
+    <!-- Ícone dinâmico -->
+    <div class="main-div-icon">
+      <mat-icon [ngClass]="getIconClass()" aria-hidden="false">
+        {{ getIcon() }}
+      </mat-icon>
+    </div>
+
+    <!-- Mensagem -->
+    <div>
+      {{ data.message }}
+    </div>
+  </div>
+
+  <!-- Botões -->
+  <div class="button-div">
+    <ng-container [@if]="data.showCancelButton">
+      <button mat-raised-button (click)="closeDialog(false)">
+        Cancelar
+      </button>
+    </ng-container>
+    <button mat-raised-button class="confirm-button" routerLink="form" (click)="closeDialog(true)">
+      Confirmar
+    </button>
+  </div>
+</div>

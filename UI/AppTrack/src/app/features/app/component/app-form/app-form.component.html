@@ -1,0 +1,99 @@
+<div class="title-div">
+  <h2>Add application</h2>
+</div>
+
+<form class="main-form" [formGroup]="mainForm" (ngSubmit)="onSubmit()">
+  <div class="input-div">
+    <h2>Application</h2>
+  </div>
+    <div class="app-input">
+        <mat-form-field class="">
+          <mat-label>Name</mat-label>
+          <input matInput maxlength="100" placeholder="App name" type="text" formControlName="Name">
+        </mat-form-field>
+    </div>
+    <div class="app-input">
+      <mat-form-field class="">
+        <mat-label>Application Code</mat-label>
+        <input matInput maxlength="50" placeholder="Application Code" type="text" formControlName="Code">
+      </mat-form-field>
+  </div>
+
+    <div class="app-input">
+      <mat-form-field class="">
+        <mat-label>Installation Local</mat-label>
+        <input matInput maxlength="50" placeholder="Installation Local" type="text" formControlName="InstallationLocation">
+      </mat-form-field>
+  </div>
+  
+  <mat-form-field class="app-input-select" appearance="fill">
+    <mat-label>CostCenter</mat-label>
+    <input type="text"
+          placeholder="Choose the Cost Center"
+          aria-label="CostCenter"
+          matInput
+          formControlName="CostCenter"
+          [matAutocomplete]="autoCostCenter">
+    <mat-autocomplete #autoCostCenter="matAutocomplete" 
+          [displayWith]="displayCostCenterName" 
+          (optionSelected)="onCostCenterSelected($event.option.value)">
+      <mat-option *ngFor="let item of costCenterList" [value]="item">
+        {{ item.CostCenterCode }}
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <mat-form-field class="app-input-select" appearance="fill">
+    <mat-label>Database</mat-label>
+    <input type="text"
+          placeholder="Choose the Database"
+          aria-label="Database"
+          matInput
+          formControlName="Database"
+          [matAutocomplete]="autoDatabase">
+    <mat-autocomplete #autoDatabase="matAutocomplete" 
+          [displayWith]="displayDatabaseName" 
+          (optionSelected)="onDatabaseSelected($event.option.value)">
+      <mat-option *ngFor="let item of databaseList" [value]="item">
+        {{ item.DatabaseName }}
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <mat-form-field class="app-input-select" appearance="fill">
+    <mat-label>Status</mat-label>
+    <input type="text"
+          placeholder="Choose the Status"
+          aria-label="Status"
+          matInput
+          formControlName="Status"
+          [matAutocomplete]="autoStatus">
+    <mat-autocomplete #autoStatus="matAutocomplete"
+          [displayWith]="displayStatusName">
+        <mat-option *ngFor="let item of statusMap" [value]="item.value">
+          {{ item.label }}
+        </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <div class="email-div">
+    <h3>Support Emails</h3>
+    <div formArrayName="SupportEmail">
+      <div *ngFor="let email of supportEmails.controls; let i = index" [formGroupName]="i" class="email-input">
+          <mat-form-field style="width: 90%;">
+            <mat-label>Support Email {{ i + 1 }}</mat-label>
+            <input matInput maxlength="50" placeholder="support@email.com" type="text" formControlName="Email">
+          </mat-form-field>
+        <button mat-icon-button color="warn" type="button" (click)="removeSupportEmail(i)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>    
+    </div>
+    <button matFab type="button" aria-label="add email" (click)="addSupportEmail()">
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
+</form>
+<div class="submit-div">
+  <button mat-raised-button class="input-div-button" (click)="onSubmit()" [disabled]="!mainForm.valid" [class.disabled]="!mainForm.valid" >Salvar</button>
+</div>
