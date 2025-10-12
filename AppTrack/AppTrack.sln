@@ -14,6 +14,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppTrack.CORE", "AppTrack.C
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppTrack.INFRA", "AppTrack.INFRA\AppTrack.INFRA.csproj", "{76A8DFAF-80B3-42ED-889F-A70E91E65B55}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppTrack.Tests", "AppTrack.Tests\AppTrack.Tests.csproj", "{541DD6DB-CD9A-68C2-15D7-894EB86C5D18}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -36,6 +38,10 @@ Global
 		{76A8DFAF-80B3-42ED-889F-A70E91E65B55}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{76A8DFAF-80B3-42ED-889F-A70E91E65B55}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{76A8DFAF-80B3-42ED-889F-A70E91E65B55}.Release|Any CPU.Build.0 = Release|Any CPU
+		{541DD6DB-CD9A-68C2-15D7-894EB86C5D18}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{541DD6DB-CD9A-68C2-15D7-894EB86C5D18}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{541DD6DB-CD9A-68C2-15D7-894EB86C5D18}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{541DD6DB-CD9A-68C2-15D7-894EB86C5D18}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -43,7 +43,7 @@ builder.Services.AddSwaggerGen(c =>
     {
         Title = "AppTrack API",
         Version = "v1",
-        Description = "API para gerenciamento de Apps"
+        Description = "API to manage Apps"
     });
 });
 
