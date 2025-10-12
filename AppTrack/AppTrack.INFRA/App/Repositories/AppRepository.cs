@@ -50,7 +50,11 @@ namespace AppTrack.INFRA.Repositories
 
         public App GetById(int id)
         {
-            var appDb = this.dbContext.Apps.FirstOrDefault(x => x.Id == id);
+            var appDb = this.dbContext.Apps
+                .Include(x => x.CostCenter)
+                .Include(x => x.Database)
+                .Include(x => x.SupportEmail)
+                .FirstOrDefault(x => x.Id == id);
 
             return appDb;
         }

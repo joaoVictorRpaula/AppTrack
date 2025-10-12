@@ -17,7 +17,7 @@ import { CostCenterEndpoint } from '../../../../domain/cost-center/cost-center-e
 export class CostCenterListComponent implements OnInit {
 
   CostCenters : CostCenter[] = [];
-  displayedColumns: string[] = ['CostCenterCode', 'CreatedAt', 'Actions'];
+  displayedColumns: string[] = ['CostCenterCode', 'ModifiedAt', 'Actions'];
   dataSource : MatTableDataSource<CostCenter> = new MatTableDataSource;
 
   constructor(
@@ -31,7 +31,6 @@ export class CostCenterListComponent implements OnInit {
   ngOnInit() {
     this.CostCenterEndpoint.get().subscribe(x => {
       this.CostCenters = x.value;
-      console.log(this.CostCenters)
       this.dataSource = new MatTableDataSource(this.CostCenters)
     })
   }

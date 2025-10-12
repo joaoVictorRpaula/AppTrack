@@ -66,16 +66,29 @@ export class AppFormComponent implements OnInit {
         return throwError(() => error);
       }))
       .subscribe(x => {
+        const emails = x.SupportEmail ?? [];
+
         this.mainForm.patchValue({
-          id: x.Id,
-          name: x.Name,
-          code: x.Code,
-          status: x.Status,
-          installationLocation: x.InstallationLocation,
-          supportEmail: x.SupportEmail,
-          costCenter: x.CostCenter,
-          database: x.Database
+          Id: x.Id,
+          IdCostCenter: x.IdCostCenter,
+          IdDatabase: x.IdDatabase,
+          Name: x.Name,
+          Code: x.Code,
+          Status: x.Status,
+          InstallationLocation: x.InstallationLocation,
+          SupportEmail: x.SupportEmail,
+          CostCenter: x.CostCenter,
+          Database: x.Database
         })
+        const emailArray = this.mainForm.get('SupportEmail') as FormArray;
+        emailArray.clear();
+
+        emails.forEach((e: any) => {
+          emailArray.push(this.fb.group({
+            Id: [e.Id],
+            Email: [e.Email, Validators.email]
+          }));
+        });
       });
     }
   }
@@ -112,7 +125,7 @@ export class AppFormComponent implements OnInit {
   private createSupportEmail(email?: any): FormGroup {
     return this.fb.group({
       Id: [email?.Id || 0],
-      Email: [email?.Email || '', Validators.required]
+      Email: [email?.Email || '', Validators.email]
     });
   }
 

@@ -16,7 +16,7 @@ import { DatabaseEndpoint } from '../../../../domain/database/database-endpoint'
 export class DatabaseListComponent implements OnInit {
 
   Databases : Database[] = [];
-  displayedColumns: string[] = ['DatabaseName', 'CreatedAt', 'Actions'];
+  displayedColumns: string[] = ['DatabaseName', 'ModifiedAt', 'Actions'];
   dataSource : MatTableDataSource<Database> = new MatTableDataSource;
 
   constructor(

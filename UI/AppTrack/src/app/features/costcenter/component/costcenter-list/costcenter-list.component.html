@@ -15,9 +15,9 @@
       <mat-cell *matCellDef="let item"> {{item.CostCenterCode}} </mat-cell>
     </ng-container>
 
-    <ng-container matColumnDef="CreatedAt">
-      <mat-header-cell *matHeaderCellDef> Created date </mat-header-cell>
-      <mat-cell *matCellDef="let item">{{ item.CreatedAt | date:'dd/MM/yyyy HH:mm' }}</mat-cell>
+    <ng-container matColumnDef="ModifiedAt">
+      <mat-header-cell *matHeaderCellDef> Modified date </mat-header-cell>
+      <mat-cell *matCellDef="let item">{{ item.ModifiedAt ?? item.CreatedAt | date:'dd/MM/yyyy HH:mm' }}</mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="Actions">
