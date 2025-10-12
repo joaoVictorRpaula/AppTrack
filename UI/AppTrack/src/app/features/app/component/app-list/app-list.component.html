@@ -27,7 +27,7 @@
 
     <ng-container matColumnDef="Status">
       <mat-header-cell *matHeaderCellDef> Status </mat-header-cell>
-      <mat-cell *matCellDef="let item">{{item.Status}} </mat-cell>
+      <mat-cell *matCellDef="let item">{{ getStatusText(item.Status) }}</mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="Database">
@@ -40,9 +40,16 @@
       <mat-cell *matCellDef="let item">{{item.InstallationLocation}} </mat-cell>
     </ng-container>
 
+    <ng-container matColumnDef="Support Emails">
+      <mat-header-cell *matHeaderCellDef class="center"> Support Emails </mat-header-cell>
+      <mat-cell *matCellDef="let item" class="center"> 
+        <mat-icon class="icon" aria-hidden="false" fontIcon="visibility" (click)="openSupportEmailModal(item.SupportEmail)"></mat-icon>
+      </mat-cell>
+    </ng-container>
+
     <ng-container matColumnDef="Actions">
-      <mat-header-cell *matHeaderCellDef> Ações </mat-header-cell>
-      <mat-cell *matCellDef="let item"> 
+      <mat-header-cell class="center" *matHeaderCellDef> Ações </mat-header-cell>
+      <mat-cell class="center" *matCellDef="let item"> 
           <mat-icon class="icon" aria-hidden="false" fontIcon="edit" (click)="edit(item)"></mat-icon>
           <mat-icon class="icon" aria-hidden="false" fontIcon="delete" (click)="remove(item)"></mat-icon>
       </mat-cell>

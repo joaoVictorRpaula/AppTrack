@@ -7,6 +7,8 @@ import { App } from '../../../../domain/app/app';
 import { AppEndpoint } from '../../../../domain/app/app-endpoint';
 import { DialogMessageService } from '../../../../shared/dialog-message/dialog-message.service';
 import { SharedModule } from '../../../../shared/shared.module';
+import { SupportEmail } from '../../../../domain/support-email/support-email';
+import { DialogListService } from '../../../../shared/dialog-list/dialog-list.service';
 
 @Component({
   selector: 'app-list',
@@ -17,13 +19,14 @@ import { SharedModule } from '../../../../shared/shared.module';
 export class AppListComponent implements OnInit {
 
   apps : App[] = [];
-  displayedColumns: string[] = ['Name', 'Application Code', 'Cost Center','Database','Status', 'Installation Local', 'Actions'];
+  displayedColumns: string[] = ['Name', 'Application Code', 'Cost Center','Database','Status', 'Installation Local', 'Support Emails', 'Actions'];
   dataSource : MatTableDataSource<App> = new MatTableDataSource;
 
   constructor(
     private readonly appEndpoint : AppEndpoint,
     private dialog : MatDialog,
     private dialogMessageService : DialogMessageService,
+    private dialogListService : DialogListService,
     private router : Router
   ) {
    }
@@ -34,6 +37,24 @@ export class AppListComponent implements OnInit {
       this.apps = x.value;
       this.dataSource = new MatTableDataSource(this.apps)
     })
+  }
+
+  getStatusText(status: number): string {
+    switch (status) {
+      case 0:
+        return 'INATIVO';
+      case 1:
+        return 'ATIVO';
+      case 2:
+        return 'BLOQUEADO';
+      default:
+        return 'DESCONHECIDO';
+    }
+  }
+
+  openSupportEmailModal(supportEmailList: SupportEmail[]){
+    console.log(supportEmailList);
+    this.dialogListService.openListDialog("Support Email List", "email", supportEmailList.map(x => x.Email));
   }
 
   applyFilter(event: Event) {
@@ -67,5 +88,4 @@ export class AppListComponent implements OnInit {
         }
     });
   }
-
 }

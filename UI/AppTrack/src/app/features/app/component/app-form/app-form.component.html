@@ -18,6 +18,13 @@
         <input matInput maxlength="50" placeholder="Application Code" type="text" formControlName="Code">
       </mat-form-field>
   </div>
+
+    <div class="app-input">
+      <mat-form-field class="">
+        <mat-label>Installation Local</mat-label>
+        <input matInput maxlength="50" placeholder="Installation Local" type="text" formControlName="InstallationLocation">
+      </mat-form-field>
+  </div>
   
   <mat-form-field class="app-input-select" appearance="fill">
     <mat-label>CostCenter</mat-label>
@@ -53,12 +60,22 @@
     </mat-autocomplete>
   </mat-form-field>
 
-  <div class="app-input">
-      <mat-form-field class="">
-        <mat-label>Installation Local</mat-label>
-        <input matInput maxlength="50" placeholder="Installation Local" type="text" formControlName="InstallationLocation">
-      </mat-form-field>
-  </div>
+  <mat-form-field class="app-input-select" appearance="fill">
+    <mat-label>Status</mat-label>
+    <input type="text"
+          placeholder="Choose the Status"
+          aria-label="Status"
+          matInput
+          formControlName="Status"
+          [matAutocomplete]="autoStatus">
+    <mat-autocomplete #autoStatus="matAutocomplete"
+          [displayWith]="displayStatusName">
+        <mat-option *ngFor="let item of statusMap" [value]="item.value">
+          {{ item.label }}
+        </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+
   <div class="email-div">
     <h3>Support Emails</h3>
     <div formArrayName="SupportEmail">

@@ -23,6 +23,11 @@ export class AppFormComponent implements OnInit {
   id : Number = 0;
   costCenterList: CostCenter[] = [];
   databaseList: Database[] = [];
+  statusMap = [
+    { label: 'INATIVO', value: 0 },
+    { label: 'ATIVO', value: 1 },
+    { label: 'BLOQUEADO', value: 2 }
+  ];
 
   constructor(
     private dialog : MatDialog,
@@ -38,7 +43,7 @@ export class AppFormComponent implements OnInit {
         Id: [0, Validators.required],
         Name: ['', Validators.required],
         Code: [''],
-        Status: [0],
+        Status: [1],
         IdCostCenter: [0],
         IdDatabase: [0],
         CostCenter: [null],
@@ -104,6 +109,12 @@ export class AppFormComponent implements OnInit {
   displayCostCenterName(costCenter: any): string {
     return costCenter ? costCenter.CostCenterCode : '';
   }
+
+  displayStatusName = (value: number | string | null): string => {
+    const numValue = typeof value === 'string' ? parseInt(value, 10) : value;
+    const found = this.statusMap.find(s => s.value === numValue);
+    return found ? found.label : '';
+  };
 
   onSubmit(){
     this.mainForm.get('CostCenter')?.setValue(null);

@@ -17,6 +17,7 @@ import {MatDialogModule} from '@angular/material/dialog';
 import {MatAutocompleteModule} from '@angular/material/autocomplete';
 import { ReactiveFormsModule } from '@angular/forms';
 import { DialogMessageService } from './dialog-message/dialog-message.service';
+import { DialogListService } from './dialog-list/dialog-list.service';
 
 @NgModule({
   declarations:[
@@ -55,6 +56,6 @@ import { DialogMessageService } from './dialog-message/dialog-message.service';
     MatAutocompleteModule,
     ReactiveFormsModule
   ],
-  providers: [DialogMessageService],
+  providers: [DialogMessageService, DialogListService],
 })
 export class SharedModule { }
