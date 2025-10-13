@@ -63,6 +63,8 @@ dotnet run
 The API will start automatically at:
 👉 http://localhost:5189
 
+The Swagger interface with all available API endpoints is available at http://localhost:5189/index.html
+
 ### 4- Run the Front-End (Angular)
 ```bash
 cd UI/AppTrack
