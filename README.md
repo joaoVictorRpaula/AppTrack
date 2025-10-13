@@ -48,8 +48,14 @@ Follow the steps below to run the **AppTrack** project locally.
 git clone https://github.com/joaoVictorRpaula/AppTrack.git
 cd AppTrack
 ```
-### 2- Run the Back-End (.NET API)
+### 2- Run Unit Tests
 ```bash
+cd AppTrack/AppTrack.Tests
+dotnet test
+```
+### 3- Run the Back-End (.NET API)
+```bash
+cd ../../ (Just if you are in AppTrack/AppTrack.Tests go back two folders)
 cd AppTrack/AppTrack.API
 dotnet restore
 dotnet run
@@ -57,7 +63,7 @@ dotnet run
 The API will start automatically at:
 👉 https://localhost:5189
 
-### 3- Run the Front-End (Angular)
+### 4- Run the Front-End (Angular)
 ```bash
 cd UI/AppTrack
 npm install
@@ -65,9 +71,3 @@ npm start
 ```
 The Angular app will run at:
 👉 http://localhost:4200
-
-### 3- Run Unit Tests
-```bash
-cd AppTrack.Tests
-dotnet test
-```
