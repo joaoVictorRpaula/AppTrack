@@ -61,7 +61,7 @@ dotnet restore
 dotnet run
 ```
 The API will start automatically at:
-👉 https://localhost:5189
+👉 http://localhost:5189
 
 ### 4- Run the Front-End (Angular)
 ```bash
