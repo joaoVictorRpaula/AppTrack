@@ -8,14 +8,14 @@ Guide to run the **AppTrack** project locally
 
 Before starting, make sure you have installed:
 
-- [.NET SDK 8](https://dotnet.microsoft.com/)
+- [.NET SDK 9](https://dotnet.microsoft.com/)
 - [Node.js (with npm)](https://nodejs.org/)
 
 ---
 
 ## 🧩 Technologies Used
 
-- **.NET 8**
+- **.NET 9**
 - **Entity Framework Core** (ORM)
 - **SQLite** (local database)
 - **Angular v20**
