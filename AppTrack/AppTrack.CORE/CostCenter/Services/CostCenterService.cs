@@ -1,4 +1,5 @@
 ﻿using AppTrack.DOMAIN;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,6 +18,22 @@ namespace AppTrack.CORE.Services
 
         public async Task<CostCenter> DeleteAsync(int id)
         {
+            var costCenterDb = this.costCenterRepository
+                .GetAll()
+                .AsNoTracking()
+                .Include(x => x.App)
+                .FirstOrDefault(x => x.Id == id);
+
+            if (costCenterDb == null)
+            {
+                throw new Exception($"There is no Cost Center with Id {id}");
+            }
+
+            if (costCenterDb.App.Any())
+            {
+                throw new Exception($"The cost center '{costCenterDb.CostCenterCode}' is currently linked to one or more applications. Please remove the associations before deleting it.");
+            }
+
             var costCenter = await this.costCenterRepository.Delete(id);
             await this.costCenterRepository.SaveChangesAsync();
             return costCenter;

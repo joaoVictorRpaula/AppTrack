@@ -1,4 +1,5 @@
 ﻿using AppTrack.DOMAIN;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,9 +18,25 @@ namespace AppTrack.CORE.Services
 
         public async Task<Database> DeleteAsync(int id)
         {
-            var databaseDb = await this.databaseRepository.Delete(id);
+            var databaseDb = this.databaseRepository
+              .GetAll()
+              .AsNoTracking()
+              .Include(x => x.App)
+              .FirstOrDefault(x => x.Id == id);
+
+            if (databaseDb == null)
+            {
+                throw new Exception($"There is no Database with Id {id}");
+            }
+
+            if (databaseDb.App.Any())
+            {
+                throw new Exception($"The database '{databaseDb.DatabaseName}' is currently linked to one or more applications. Please remove the associations before deleting it.");
+            }
+
+            var database = await this.databaseRepository.Delete(id);
             await this.databaseRepository.SaveChangesAsync();
-            return databaseDb;
+            return database;
         }
 
         public IQueryable<Database> GetAll()
