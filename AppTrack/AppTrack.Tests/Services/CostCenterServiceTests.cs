@@ -1,7 +1,9 @@
 ﻿using AppTrack.CORE.Services;
 using AppTrack.DOMAIN;
 using AppTrack.INFRA.Repositories;
+using Microsoft.EntityFrameworkCore;
 using Moq;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -74,26 +76,56 @@ namespace AppTrack.Tests.Services
         }
 
         [Fact]
-        public async Task DeleteAsync_ShouldDeleteAndSaveChanges()
+        public async Task DeleteAsync_ShouldDelete_WhenNoAppLinked()
         {
-            var costCenter = new CostCenter { Id = 1, CostCenterCode = "CC01" };
+            var costCenter = new CostCenter
+            {
+                Id = 1,
+                CostCenterCode = "CC01",
+                App = new List<App>()
+            };
+
+            var allCostCenters = new List<CostCenter> { costCenter }.AsQueryable();
+
+            _repositoryMock.Setup(r => r.GetAll()).Returns(allCostCenters);
             _repositoryMock.Setup(r => r.Delete(1)).ReturnsAsync(costCenter);
 
             var result = await _service.DeleteAsync(1);
 
             Assert.Equal(costCenter, result);
+            _repositoryMock.Verify(r => r.Delete(1), Times.Once);
             _repositoryMock.Verify(r => r.SaveChangesAsync(), Times.Once);
         }
 
         [Fact]
-        public async Task DeleteAsync_ShouldReturnNull_WhenNotFound()
+        public async Task DeleteAsync_ShouldThrowException_WhenCostCenterNotFound()
         {
-            _repositoryMock.Setup(r => r.Delete(99)).ReturnsAsync((CostCenter?)null);
+            var allCostCenters = new List<CostCenter>().AsQueryable();
+            _repositoryMock.Setup(r => r.GetAll()).Returns(allCostCenters);
 
-            var result = await _service.DeleteAsync(99);
+            var ex = await Assert.ThrowsAsync<Exception>(() => _service.DeleteAsync(999));
 
-            Assert.Null(result);
-            _repositoryMock.Verify(r => r.SaveChangesAsync(), Times.Once);
+            Assert.Equal("There is no Cost Center with Id 999", ex.Message);
+            _repositoryMock.Verify(r => r.Delete(It.IsAny<int>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task DeleteAsync_ShouldThrowException_WhenCostCenterHasLinkedApps()
+        {
+            var costCenter = new CostCenter
+            {
+                Id = 1,
+                CostCenterCode = "CC01",
+                App = new List<App> { new App { Id = 10, Name = "APP001" } }
+            };
+
+            var allCostCenters = new List<CostCenter> { costCenter }.AsQueryable();
+            _repositoryMock.Setup(r => r.GetAll()).Returns(allCostCenters);
+
+            var ex = await Assert.ThrowsAsync<Exception>(() => _service.DeleteAsync(1));
+
+            Assert.Equal($"The cost center '{costCenter.CostCenterCode}' is currently linked to one or more applications. Please remove the associations before deleting it.", ex.Message);
+            _repositoryMock.Verify(r => r.Delete(It.IsAny<int>()), Times.Never);
         }
     }
 }
