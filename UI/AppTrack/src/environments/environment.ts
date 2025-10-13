@@ -3,5 +3,5 @@ export interface EnvironmentConfig {
 }
 
 export const environment : EnvironmentConfig = {
-    apiUrl : "https://localhost:5189"
+    apiUrl : "http://localhost:5189"
 }
